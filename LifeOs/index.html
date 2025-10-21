@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon App IA</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    #container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      width: 100%;
+    }
+
+    button {
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background-color: #4CAF50;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    #answer {
+      margin-top: 10px;
+      padding: 10px;
+      background: #f0f0f0;
+      border-radius: 8px;
+      min-height: 50px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Mon App IA</h1>
+  <div id="container">
+    <input type="text" id="question" placeholder="Pose ta question ici">
+    <button onclick="askAI()">Envoyer</button>
+    <div id="answer"></div>
+  </div>
+
+  <script>
+    async function askAI() {
+      const question = document.getElementById('question').value;
+      if (!question) return;
+      
+      document.getElementById('answer').innerText = "Chargement...";
+
+      try {
+        const response = await fetch(`/ask?question=${encodeURIComponent(question)}`);
+        const data = await response.json();
+        document.getElementById('answer').innerText = data.answer;
+      } catch (error) {
+        document.getElementById('answer').innerText = "Erreur lors de la requête. Réessaye.";
+        console.error(error);
+      }
+    }
+  </script>
+</body>
+</html>
